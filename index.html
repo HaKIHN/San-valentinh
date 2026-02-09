@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi amor ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background: linear-gradient(135deg, #ff4b6e, #ff9aa2);
+        font-family: 'Arial', sans-serif;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 2em;
+    }
+
+    .heart {
+        width: 120px;
+        height: 120px;
+        background: red;
+        position: relative;
+        transform: rotate(-45deg);
+        cursor: pointer;
+        animation: pulse 1.2s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        width: 120px;
+        height: 120px;
+        background: red;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -60px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: 60px;
+        top: 0;
+    }
+
+    @keyframes pulse {
+        0% { transform: rotate(-45deg) scale(1); }
+        50% { transform: rotate(-45deg) scale(1.15); }
+        100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    .small-heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 3s linear forwards;
+    }
+
+    @keyframes float {
+        0% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(-600px); }
+    }
+
+    .question, .thanks, .buttons, .final {
+        display: none;
+        margin-top: 25px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    .question {
+        font-size: 2.2em;
+    }
+
+    .thanks {
+        font-size: 1.4em;
+        line-height: 1.5;
+    }
+
+    .buttons button {
+        margin: 10px;
+        padding: 12px 25px;
+        font-size: 1.1em;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        background: white;
+        color: #ff4b6e;
+        font-weight: bold;
+        transition: transform 0.2s;
+    }
+
+    .buttons button:hover {
+        transform: scale(1.1);
+    }
+
+    .final {
+        font-size: 1.6em;
+        margin-top: 30px;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+</head>
+<body>
+
+<h1>Te amo mucho amor ❤️<br>Dale click en el corazón</h1>
+
+<div class="heart" onclick="startLove()"></div>
+
+<div class="question" id="question">
+    💖 ¿Quieres ser mi San Valentín? 💖
+</div>
+
+<div class="buttons" id="buttons">
+    <button onclick="sayYes()">Sí 💖</button>
+    <button onclick="sayYes()">Obvio que sí 😍</button>
+</div>
+
+<div class="thanks" id="thanks">
+    Gracias por todo lo que haces por mí 💕<br>
+    Tienes un espacio muy especial en mi corazón,<br>
+    junto a <strong>Cloe</strong> 🐾❤️
+</div>
+
+<div class="final" id="final">
+    Te amo infinitamente 💘<br>
+    — <strong>Ángel Chiriboga</strong>
+</div>
+
+<!-- Música romántica -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startLove() {
+    document.querySelector('.heart').style.display = 'none';
+
+    let music = document.getElementById('music');
+    music.play();
+
+    for (let i = 0; i < 45; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'small-heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (Math.random() * 30 + 15) + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    setTimeout(() => {
+        document.getElementById('question').style.display = 'block';
+    }, 1000);
+
+    setTimeout(() => {
+        document.getElementById('buttons').style.display = 'block';
+    }, 2000);
+}
+
+function sayYes() {
+    document.getElementById('buttons').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+
+    setTimeout(() => {
+        document.getElementById('final').style.display = 'block';
+    }, 2000);
+
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'small-heart';
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = window.innerHeight + 'px';
+        heart.style.fontSize = (Math.random() * 35 + 20) + 'px';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
